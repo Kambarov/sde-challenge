@@ -124,4 +124,11 @@ return [
     ],
 
     'default_language' => env('APP_DEFAULT_LANGUAGE', 'en'),
+
+    'languages' => [
+        'en',
+        'es'
+    ],
+
+    'default_pagination' => env('APP_DEFAULT_PAGINATION', 10),
 ];

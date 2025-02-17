@@ -2,6 +2,10 @@
 
 namespace App\Providers;
 
+use App\Http\Middleware\RequestLogger;
+use App\Models\Message;
+use App\Policies\Messages\MessagePolicy;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +15,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(RequestLogger::class, function ($app) {
+            return new RequestLogger;
+        });
     }
 
     /**
@@ -19,6 +25,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::policy(Message::class, MessagePolicy::class);
     }
 }
